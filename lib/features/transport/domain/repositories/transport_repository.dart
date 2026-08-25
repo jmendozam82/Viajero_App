@@ -29,9 +29,6 @@ abstract class TransportRepository {
   /// Obtiene todos los buses activos en el sistema
   Future<List<BusEntity>> getActiveBuses();
 
-  /// Obtiene los buses de una ruta específica
-  Future<List<BusEntity>> getBusesByRoute(String routeId);
-
   /// Obtiene un bus específico por su ID
   Future<BusEntity> getBusById(String busId);
 
@@ -48,9 +45,6 @@ abstract class TransportRepository {
   /// Obtiene todas las paradas activas del sistema
   Future<List<BusStopEntity>> getActiveBusStops();
 
-  /// Obtiene las paradas de una ruta específica
-  Future<List<BusStopEntity>> getBusStopsByRoute(String routeId);
-
   /// Obtiene una parada específica por su ID
   Future<BusStopEntity> getBusStopById(String busStopId);
 
@@ -64,9 +58,6 @@ abstract class TransportRepository {
 
   /// Calcula la distancia entre un bus y una parada
   Future<double> calculateDistanceToBus(String busId, LatLng userLocation);
-
-  /// Encuentra buses cercanos a una ubicación
-  Future<List<BusEntity>> findNearbyBuses(LatLng userLocation, double radiusKm);
 
   /// Obtiene la ubicación actual del usuario
   Future<LatLng> getCurrentUserLocation();

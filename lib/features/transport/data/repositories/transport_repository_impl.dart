@@ -421,14 +421,6 @@ class TransportRepositoryImpl implements TransportRepository {
   }
 
   @override
-  Future<List<BusEntity>> findNearbyBuses(
-    LatLng userLocation,
-    double radiusKm,
-  ) {
-    throw UnimplementedError();
-  }
-
-  @override
   Future<List<BusStopEntity>> findNearbyBusStops(
     LatLng location,
     double radiusKm,
@@ -482,16 +474,6 @@ class TransportRepositoryImpl implements TransportRepository {
       debugPrint('💥 Error obteniendo rutas para parada: $e');
       throw Exception('Error obteniendo rutas para parada: $e');
     }
-  }
-
-  @override
-  Future<List<BusEntity>> getBusesByRoute(String routeId) {
-    throw UnimplementedError();
-  }
-
-  @override
-  Future<List<BusStopEntity>> getBusStopsByRoute(String routeId) {
-    throw UnimplementedError();
   }
 
   @override

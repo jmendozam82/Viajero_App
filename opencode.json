@@ -1,0 +1,47 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "default": {
+      "model": "opencode/nemotron-3-ultra-free"
+    }
+  },
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true
+    },
+    "filesystem": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "C:/Users/dev/Flutter/viajeros_app"
+      ],
+      "enabled": true
+    },
+    "git": {
+      "type": "local",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-git",
+        "--repository",
+        "C:/Users/dev/Flutter/viajeros_app"
+      ],
+      "enabled": true
+    },
+    "dart-flutter": {
+      "type": "local",
+      "command": "dart",
+      "args": [
+        "pub",
+        "global",
+        "run",
+        "dart_mcp_server"
+      ],
+      "enabled": false
+    }
+  }
+}

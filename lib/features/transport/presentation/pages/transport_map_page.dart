@@ -55,6 +55,10 @@ class _TransportMapPageState extends State<TransportMapPage> {
     _requestLocationPermissions();
     _initializeNotifications();
     _initializeDevelopmentData();
+    // Dispatch initial event to load map data using the global TransportBloc
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<TransportBloc>().add(TransportMapLoaded(_initialPosition));
+    });
   }
 
   Future<void> _initializeDevelopmentData() async {
@@ -220,11 +224,7 @@ class _TransportMapPageState extends State<TransportMapPage> {
           ),
         ],
       ),
-      body: BlocProvider(
-        create: (context) => TransportBloc(
-          transportRepository: context.read<TransportRepository>(),
-        )..add(TransportMapLoaded(_initialPosition)),
-        child: BlocConsumer<TransportBloc, TransportState>(
+      body: BlocConsumer<TransportBloc, TransportState>(
           listener: (context, state) {
             if (state is TransportMapLoadedState) {
               _updateMapData(state);
@@ -274,7 +274,6 @@ class _TransportMapPageState extends State<TransportMapPage> {
             );
           },
         ),
-      ),
       floatingActionButton: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
