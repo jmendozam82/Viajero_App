@@ -18,10 +18,11 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+# VS Code - keep launch.json and settings.json for team
+.vscode/*
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/extensions.json
 
 # Flutter/Dart/Pub related
 **/doc/api/
@@ -39,7 +40,61 @@ app.*.symbols
 # Obfuscation related
 app.*.map.json
 
-# Android Studio will place build artifacts here
+# Android Studio build artifacts
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Generated files
+*.g.dart
+*.freezed.dart
+*.mocks.dart
+
+# Local configuration (secrets, keys)
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase_options.dart
+**/*.env
+**/*.env.local
+**/local.properties
+
+# OS specific
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Build outputs
+*.apk
+*.aab
+*.ipa
+*.dmg
+*.exe
+
+# Test outputs
+coverage/
+.lcov.info
+
+# Package lock (optional - commit for reproducible builds)
+# pubspec.lock
+
+# IDE/Editor temp files
+*.swp
+*.swo
+*~
+
+# Dart/Flutter specific
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Skills/OpenCode (local development)
+.opencode/
+.agents/
+
+# Skills lock file
+skills-lock.json
+
+# Project documentation (local only)
+doc/
